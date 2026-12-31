@@ -8,6 +8,7 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 import express from "express";
+import { Request, Response } from "express";
 import cookieParser from 'cookie-parser';
 import cors from "cors";
 import authRouters from './routers/auth.router';
@@ -38,6 +39,10 @@ app.use(cors({
 app.use('/api/auths', authRouters);
 app.use('/api/results', resultRouters);
 app.use('/api/users', userRouters);
+
+
+app.get("/", (_: Request, res: Response) => res.send("Express.js api is active"));
+app.get("/api", (_: Request, res: Response) => res.send("Express.js api routes is ready"));
 
 if (process.env.NODE_ENV !== 'production') {
     db.then(() => {
